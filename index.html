@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Unificada — Greenery Productions Inc. | Snappiffy</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --snap-green-dark: #154518;
+    --snap-green-cream: #EAFFDD;
+    --snap-lime: #CDE310;
+    --snap-green-bright: #54C048;
+    --snap-green-medium: #38B73E;
+    --snap-lime-alt: #ACC21C;
+    --snap-bg-light: #F5FFF0;
+    --snap-bg-white: #FFFFFF;
+    --snap-border-light: #D4EDDA;
+    --snap-text-dark: #1A1A1A;
+    --snap-text-muted: #5A6B5A;
+    --priority-high-bg: #FFEBEE;
+    --priority-high-text: #C62828;
+    --priority-med-bg: #FFF8E1;
+    --priority-med-text: #F57F17;
+    --priority-low-bg: #E8F5E9;
+    --priority-low-text: #2E7D32;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    color: var(--snap-text-dark);
+    background: #E8F0E4;
+    line-height: 1.6;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .document-container {
+    max-width: 920px;
+    margin: 0 auto;
+    background: var(--snap-bg-white);
+    box-shadow: 0 4px 24px rgba(21,69,24,0.12);
+  }
+
+  /* ========== HEADER ========== */
+  .doc-header {
+    background: linear-gradient(135deg, #154518 0%, #1E5C22 50%, #154518 100%);
+    color: var(--snap-green-cream);
+    padding: 40px 48px 32px;
+    border-bottom: 4px solid var(--snap-green-bright);
+    position: relative;
+    overflow: hidden;
+  }
+  .doc-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(205,227,16,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    z-index: 1;
+  }
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .logo-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--snap-lime) 0%, var(--snap-green-bright) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--snap-green-dark);
+    flex-shrink: 0;
+  }
+  .logo-text h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: var(--snap-green-cream);
+    line-height: 1;
+  }
+  .logo-text .tagline {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: rgba(234,255,221,0.7);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  .doc-meta-header {
+    text-align: right;
+    font-size: 12px;
+    line-height: 1.8;
+    color: rgba(234,255,221,0.85);
+  }
+  .doc-meta-header .doc-number {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--snap-lime);
+    letter-spacing: 1px;
+  }
+  .header-title {
+    margin-top: 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .header-title h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .header-title p {
+    font-size: 13px;
+    color: rgba(234,255,221,0.75);
+    margin-top: 6px;
+  }
+  .doc-badges {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .doc-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .badge-quote {
+    background: var(--snap-lime);
+    color: var(--snap-green-dark);
+  }
+  .badge-modules {
+    background: var(--snap-green-bright);
+    color: #fff;
+  }
+  .badge-timeline {
+    background: rgba(234,255,221,0.2);
+    color: var(--snap-green-cream);
+    border: 1px solid rgba(234,255,221,0.3);
+  }
+
+  /* ========== CONTENT ========== */
+  .content {
+    padding: 40px 48px;
+  }
+
+  /* Section titles */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0 28px;
+    page-break-after: avoid;
+  }
+  .section-divider:first-child {
+    margin-top: 0;
+  }
+  .section-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--snap-green-dark) 0%, #1E5C22 100%);
+    color: var(--snap-green-cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-divider h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--snap-green-dark);
+    border-left: 4px solid var(--snap-green-bright);
+    padding-left: 14px;
+    line-height: 1.2;
+  }
+  .section-divider h3 small {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--snap-text-muted);
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* Info cards grid */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .info-card {
+    background: var(--snap-bg-light);
+    border: 1px solid var(--snap-border-light);
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+  .info-card h4 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--snap-text-muted);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .info-card p {
+    font-size: 14px;
+    color: var(--snap-text-dark);
+    line-height: 1.7;
+  }
+  .info-card p strong {
+    color: var(--snap-green-dark);
+  }
+
+  /* Summary cards row */
+  .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 24px 0;
+  }
+  .summary-card {
+    background: var(--snap-bg-light);
+    border: 1px solid var(--snap-border-light);
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .summary-card .sc-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--snap-text-muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .summary-card .sc-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--snap-green-dark);
+    line-height: 1.1;
+  }
+  .summary-card .sc-sub {
+    font-size: 11px;
+    color: var(--snap-text-muted);
+    margin-top: 4px;
+  }
+  .summary-card.highlight {
+    background: linear-gradient(135deg, var(--snap-green-dark) 0%, #1E5C22 100%);
+    border-color: var(--snap-green-dark);
+  }
+  .summary-card.highlight .sc-label { color: rgba(234,255,221,0.7); }
+  .summary-card.highlight .sc-value { color: var(--snap-lime); }
+  .summary-card.highlight .sc-sub { color: rgba(234,255,221,0.6); }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 13px;
+  }
+  thead th {
+    background: var(--snap-green-dark);
+    color: var(--snap-green-cream);
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+  }
+  thead th:first-child { border-radius: 8px 0 0 0; }
+  thead th:last-child { border-radius: 0 8px 0 0; }
+  tbody td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--snap-border-light);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: var(--snap-bg-light); }
+  tbody tr:hover { background: #E8F5E2; }
+  .text-right { text-align: right; }
+  .text-center { text-align: center; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+
+  /* Phase row */
+  .phase-row td {
+    background: linear-gradient(90deg, #E8F5E2 0%, #F5FFF0 100%) !important;
+    font-weight: 700;
+    color: var(--snap-green-dark);
+    font-size: 13px;
+    padding: 14px;
+  }
+
+  /* Priority badges */
+  .priority-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .priority-alta { background: var(--priority-high-bg); color: var(--priority-high-text); }
+  .priority-media { background: var(--priority-med-bg); color: var(--priority-med-text); }
+  .priority-baja { background: var(--priority-low-bg); color: var(--priority-low-text); }
+
+  /* Status badges */
+  .status-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .status-pendiente { background: #FFF3E0; color: #E65100; }
+
+  /* Totals row */
+  .total-row td {
+    font-weight: 700;
+    border-top: 2px solid var(--snap-green-dark);
+    padding: 14px;
+    font-size: 14px;
+  }
+  .subtotal-row td {
+    font-weight: 600;
+    border-top: 2px solid var(--snap-border-light);
+    padding: 12px 14px;
+    background: var(--snap-bg-light) !important;
+  }
+  .tax-row td {
+    padding: 10px 14px;
+    background: var(--snap-bg-light) !important;
+  }
+  .grand-total-row td {
+    font-weight: 800;
+    font-size: 15px;
+    border-top: 3px solid var(--snap-green-dark);
+    padding: 16px 14px;
+    background: linear-gradient(90deg, #E8F5E2 0%, var(--snap-bg-light) 100%) !important;
+    color: var(--snap-green-dark);
+  }
+
+  /* Module detail cards */
+  .module-card {
+    background: var(--snap-bg-white);
+    border: 1px solid var(--snap-border-light);
+    border-radius: 12px;
+    margin: 20px 0;
+    overflow: hidden;
+    page-break-inside: avoid;
+  }
+  .module-card-header {
+    background: linear-gradient(135deg, var(--snap-green-dark) 0%, #1E5C22 100%);
+    color: var(--snap-green-cream);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .module-card-header h4 {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .module-card-header .module-id {
+    font-size: 11px;
+    background: rgba(234,255,221,0.15);
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .module-card-body {
+    padding: 24px;
+  }
+  .module-card-body p {
+    font-size: 13px;
+    color: var(--snap-text-dark);
+    margin-bottom: 14px;
+    line-height: 1.7;
+  }
+  .module-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .meta-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    background: var(--snap-bg-light);
+    border: 1px solid var(--snap-border-light);
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--snap-text-muted);
+  }
+  .meta-tag strong {
+    color: var(--snap-green-dark);
+    font-weight: 700;
+  }
+  .feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .feature-list li {
+    padding: 6px 0 6px 20px;
+    position: relative;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--snap-text-dark);
+  }
+  .feature-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--snap-green-bright);
+    font-weight: 700;
+  }
+  .feature-list li.mobile-only::before {
+    content: '📱';
+  }
+
+  /* Timeline visual */
+  .timeline-bar-container {
+    margin: 28px 0;
+  }
+  .timeline-phase {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
+    gap: 12px;
+  }
+  .tl-label {
+    width: 200px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--snap-text-dark);
+    text-align: right;
+    flex-shrink: 0;
+    line-height: 1.3;
+  }
+  .tl-bar-track {
+    flex: 1;
+    height: 28px;
+    background: var(--snap-bg-light);
+    border-radius: 6px;
+    position: relative;
+    border: 1px solid var(--snap-border-light);
+  }
+  .tl-bar {
+    position: absolute;
+    height: 100%;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    color: #fff;
+    min-width: 40px;
+    transition: all 0.3s;
+  }
+  .tl-bar.web { background: linear-gradient(90deg, var(--snap-green-dark), #1E5C22); }
+  .tl-bar.mobile { background: linear-gradient(90deg, var(--snap-green-bright), var(--snap-lime-alt)); color: var(--snap-green-dark); }
+  .tl-bar.shared { background: linear-gradient(90deg, var(--snap-green-dark), var(--snap-green-bright)); }
+  .tl-bar.milestone { background: var(--snap-lime); color: var(--snap-green-dark); }
+  .tl-dates {
+    width: 140px;
+    font-size: 10px;
+    color: var(--snap-text-muted);
+    flex-shrink: 0;
+  }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 20px;
+    margin: 16px 0 24px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--snap-text-muted);
+  }
+  .legend-swatch {
+    width: 24px;
+    height: 12px;
+    border-radius: 3px;
+  }
+
+  /* Support plans */
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .plan-card {
+    border: 1px solid var(--snap-border-light);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+  .plan-card.recommended {
+    border-color: var(--snap-green-bright);
+    border-width: 2px;
+    box-shadow: 0 4px 16px rgba(84,192,72,0.15);
+  }
+  .plan-card.recommended::after {
+    content: '★ RECOMENDADO';
+    position: absolute;
+    top: 12px;
+    right: -28px;
+    background: var(--snap-lime);
+    color: var(--snap-green-dark);
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 32px;
+    transform: rotate(45deg);
+    letter-spacing: 0.5px;
+  }
+  .plan-header {
+    background: var(--snap-green-dark);
+    color: var(--snap-green-cream);
+    padding: 20px 18px;
+    text-align: center;
+  }
+  .plan-header h4 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .plan-header .plan-sub {
+    font-size: 10px;
+    color: rgba(234,255,221,0.6);
+  }
+  .plan-price {
+    text-align: center;
+    padding: 18px 16px 14px;
+    background: var(--snap-bg-light);
+  }
+  .plan-price .amount {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--snap-green-dark);
+  }
+  .plan-price .period {
+    font-size: 11px;
+    color: var(--snap-text-muted);
+  }
+  .plan-features {
+    padding: 16px 18px 20px;
+    list-style: none;
+  }
+  .plan-features li {
+    padding: 5px 0 5px 18px;
+    position: relative;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--snap-text-dark);
+  }
+  .plan-features li::before {
+    content: '●';
+    position: absolute;
+    left: 0;
+    color: var(--snap-green-bright);
+    font-size: 8px;
+    top: 8px;
+  }
+
+  /* Terms & Conditions */
+  .terms-section {
+    background: var(--snap-bg-light);
+    border: 1px solid var(--snap-border-light);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin: 24px 0;
+  }
+  .terms-section h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--snap-green-dark);
+    margin-bottom: 14px;
+  }
+  .terms-list {
+    list-style: none;
+    counter-reset: terms;
+  }
+  .terms-list li {
+    counter-increment: terms;
+    padding: 8px 0 8px 28px;
+    position: relative;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--snap-text-dark);
+  }
+  .terms-list li::before {
+    content: counter(terms) '.';
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    color: var(--snap-green-bright);
+  }
+
+  /* Signature block */
+  .signature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin: 40px 0;
+    padding-top: 20px;
+  }
+  .signature-block {
+    text-align: center;
+  }
+  .signature-block .sig-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--snap-text-muted);
+    font-weight: 600;
+    margin-bottom: 48px;
+  }
+  .signature-block .sig-line {
+    border-bottom: 2px solid var(--snap-green-dark);
+    margin-bottom: 10px;
+  }
+  .signature-block .sig-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--snap-green-dark);
+  }
+  .signature-block .sig-role {
+    font-size: 11px;
+    color: var(--snap-text-muted);
+    margin-top: 2px;
+  }
+  .signature-block .sig-date {
+    font-size: 11px;
+    color: var(--snap-text-muted);
+    margin-top: 14px;
+  }
+  .signature-block .sig-date span {
+    border-bottom: 1px solid var(--snap-border-light);
+    padding: 0 40px;
+  }
+
+  /* Footer */
+  .doc-footer {
+    background: var(--snap-green-dark);
+    color: var(--snap-green-cream);
+    padding: 28px 48px;
+    border-top: 3px solid var(--snap-green-bright);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .footer-brand small {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    color: rgba(234,255,221,0.6);
+    margin-top: 2px;
+  }
+  .footer-contact {
+    text-align: right;
+    font-size: 11px;
+    line-height: 1.8;
+    color: rgba(234,255,221,0.8);
+  }
+  .footer-contact a {
+    color: var(--snap-lime);
+    text-decoration: none;
+  }
+
+  /* Utility */
+  .text-muted { color: var(--snap-text-muted); }
+  .mb-0 { margin-bottom: 0; }
+  .mt-sm { margin-top: 12px; }
+  .note-box {
+    background: #FFFDE7;
+    border-left: 4px solid #F9A825;
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 12.5px;
+    margin: 16px 0;
+    line-height: 1.6;
+  }
+  .note-box strong { color: #F57F17; }
+
+  .description-block {
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--snap-text-dark);
+    margin-bottom: 20px;
+  }
+
+  .page-break { page-break-before: always; }
+
+  /* Milestones */
+  .milestones {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .milestone-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--snap-bg-light);
+    border: 1px solid var(--snap-border-light);
+    border-radius: 8px;
+  }
+  .milestone-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--snap-green-dark);
+    color: var(--snap-lime);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .milestone-text {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .milestone-text strong {
+    display: block;
+    color: var(--snap-green-dark);
+    font-size: 13px;
+  }
+
+  /* Observations */
+  .obs-list {
+    list-style: none;
+    margin: 16px 0;
+  }
+  .obs-list li {
+    padding: 10px 0 10px 24px;
+    position: relative;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .obs-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--snap-green-bright);
+    font-weight: 700;
+    font-size: 16px;
+    top: 9px;
+  }
+
+  /* Print styles */
+  @media print {
+    body { background: #fff; }
+    .document-container { box-shadow: none; }
+    .module-card { break-inside: avoid; }
+    .section-divider { break-after: avoid; }
+  }
+
+  @media (max-width: 768px) {
+    .content { padding: 24px 20px; }
+    .doc-header { padding: 24px 20px; }
+    .header-top { flex-direction: column; gap: 16px; }
+    .doc-meta-header { text-align: left; }
+    .info-grid { grid-template-columns: 1fr; }
+    .summary-cards { grid-template-columns: repeat(2, 1fr); }
+    .plans-grid { grid-template-columns: 1fr; }
+    .signature-grid { grid-template-columns: 1fr; gap: 32px; }
+    .milestones { grid-template-columns: 1fr; }
+    .doc-footer { flex-direction: column; gap: 16px; text-align: center; }
+    .footer-contact { text-align: center; }
+    table { font-size: 11px; }
+    thead th, tbody td { padding: 8px 6px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="document-container">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="doc-header">
+    <div class="header-top">
+      <div class="logo-area">
+        <div class="logo-icon">S</div>
+        <div class="logo-text">
+          <h1>SNAPPIFFY</h1>
+          <div class="tagline">YOUR APP IN A SNAP</div>
+        </div>
+      </div>
+      <div class="doc-meta-header">
+        <div class="doc-number">COT-2026-001</div>
+        Fecha: 24 de marzo de 2026<br>
+        Válido hasta: 23 de abril de 2026
+      </div>
+    </div>
+    <div class="header-title">
+      <h2>Propuesta Unificada: Sistema Integrado de Operaciones<br>Greenery — Web + Aplicación Móvil Nativa</h2>
+      <p>Cotización Económica · Análisis de Módulos · Cronograma de Desarrollo</p>
+      <div class="doc-badges">
+        <span class="doc-badge badge-quote">COT-2026-001 — Cotización</span>
+        <span class="doc-badge badge-modules">MOD-2026-001 — Módulos</span>
+        <span class="doc-badge badge-timeline">CRO-2026-001 — Cronograma</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- ==================== SECTION 1: CLIENT DATA ==================== -->
+    <div class="section-divider">
+      <div class="section-number">1</div>
+      <h3>Datos del Cliente y del Proyecto <small>Información general</small></h3>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>Cliente</h4>
+        <p>
+          <strong>Greenery Productions Inc.</strong><br>
+          Representante: <em>Por confirmar</em><br>
+          Contacto: <em>Por confirmar</em>
+        </p>
+      </div>
+      <div class="info-card">
+        <h4>Proveedor</h4>
+        <p>
+          <strong>Snappiffy</strong> — Your App in a Snap<br>
+          Manuel Ferrer<br>
+          manuelferrer@snappiffy.com<br>
+          +1 (614) 557-2284
+        </p>
+      </div>
+      <div class="info-card">
+        <h4>Proyecto</h4>
+        <p>
+          <strong>Sistema Integrado de Operaciones Greenery</strong><br>
+          Tipo: Nuevo Proyecto<br>
+          Alcance: Plataforma Web + App Móvil Nativa (iOS/Android)
+        </p>
+      </div>
+      <div class="info-card">
+        <h4>Desarrollo</h4>
+        <p>
+          Metodología: Desarrollo paralelo por fases<br>
+          Inicio estimado: <strong>1 de abril de 2026</strong><br>
+          Duración total: <strong>32 semanas</strong><br>
+          Entrega estimada: <strong>11 de noviembre de 2026</strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 2: PROJECT DESCRIPTION ==================== -->
+    <div class="section-divider">
+      <div class="section-number">2</div>
+      <h3>Descripción del Proyecto <small>Visión general de la solución</small></h3>
+    </div>
+
+    <p class="description-block">
+      El proyecto comprende el diseño, desarrollo e implementación de un <strong>ecosistema digital completo</strong> para Greenery Productions Inc., compuesto por dos plataformas que operan de forma integrada:
+    </p>
+    <p class="description-block">
+      <strong>Plataforma Web</strong> — Aplicación web responsiva que centraliza la gestión administrativa: órdenes de trabajo, presupuestos, compras, inventario, planificación de rutas, control de calidad, dashboard gerencial y portal de clientes. Accesible desde escritorio y dispositivos móviles en campo.
+    </p>
+    <p class="description-block">
+      <strong>Aplicación Móvil Nativa</strong> — App iOS/Android que replica el 100% de las funcionalidades web optimizadas para interfaz táctil, e incorpora capacidades exclusivas de hardware: control de asistencia con validación GPS, inteligencia artificial para diagnóstico visual de plantas y extracción automática de datos de proveedores, y logística de rutas con control de tiempos integrado.
+    </p>
+    <p class="description-block">
+      Ambas plataformas comparten la misma arquitectura de microservicios y base de datos relacional, garantizando sincronización en tiempo real, integración nativa con QuickBooks y una única fuente de verdad operacional.
+    </p>
+
+    <!-- ==================== SECTION 3: MODULE ANALYSIS ==================== -->
+    <div class="section-divider page-break">
+      <div class="section-number">3</div>
+      <h3>Análisis de Módulos y Funcionalidades <small>MOD-2026-001 — Desglose técnico detallado</small></h3>
+    </div>
+
+    <!-- Module 1 -->
+    <div class="module-card">
+      <div class="module-card-header">
+        <h4>Módulo 1 — Propuestas y Gestión de Presupuestos (Guts)</h4>
+        <span class="module-id">MOD-01</span>
+      </div>
+      <div class="module-card-body">
+        <p>Permite al departamento de ventas crear y gestionar propuestas directamente en el sistema, automatizando la asignación presupuestaria a nivel de cuenta mediante la metodología interna GUTS de Greenery.</p>
+        <ul class="feature-list">
+          <li>Creación y edición de propuestas de servicio con plantillas estandarizadas</li>
+          <li>Cálculo automático de presupuesto anual por cuenta según variables GUTS</li>
+          <li>Puente operativo directo entre Ventas y Mantenimiento/Instalaciones</li>
+          <li>Historial de propuestas y trazabilidad de cambios</li>
+          <li class="mobile-only">Interfaz táctil optimizada para aprobación rápida "1-Tap"</li>
+        </ul>
+        <div class="module-meta">
+          <span class="meta-tag"><strong>Prioridad:</strong> <span class="priority-badge priority-alta">Alta</span></span>
+          <span class="meta-tag"><strong>Complejidad:</strong> Media-Alta</span>
+          <span class="meta-tag"><strong>Duración:</strong> 1.5 semanas</span>
+          <span class="meta-tag"><strong>Dependencias:</strong> Ninguna</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 2 -->
+    <div class="module-card">
+      <div class="module-card-header">
+        <h4>Módulo 2 — Gestión de Órdenes de Trabajo</h4>
+        <span class="module-id">MOD-02</span>
+      </div>
+      <div class="module-card-body">
+        <p>Digitaliza completamente el ciclo de creación, asignación y seguimiento de órdenes de trabajo, reduciendo el proceso de días a minutos y eliminando errores de transcripción manual.</p>
+        <ul class="feature-list">
+          <li>Creación digital de órdenes con captura de fotos y geolocalización</li>
+          <li>Asignación automática de códigos contables (701 reemplazo / 702 nueva venta)</li>
+          <li>Flujo de estados: Creada → Asignada → En progreso → Completada</li>
+          <li>Notificaciones en tiempo real a supervisores y técnicos</li>
+          <li class="mobile-only">Creación de órdenes desde campo con cámara y GPS integrados</li>
+        </ul>
+        <div class="module-meta">
+          <span class="meta-tag"><strong>Prioridad:</strong> <span class="priority-badge priority-alta">Alta</span></span>
+          <span class="meta-tag"><strong>Complejidad:</strong> Media</span>
+          <span class="meta-tag"><strong>Duración:</strong> 1.5 semanas</span>
+          <span class="meta-tag"><strong>Dependencias:</strong> MOD-01</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 3 -->
+    <div class="module-card">
+      <div class="module-card-header">
+        <h4>Módulo 3 — Gestión Presupuestaria y Flujo de Aprobación</h4>
+        <span class="module-id">MOD-03</span>
+      </div>
+      <div class="module-card-body">
+        <p>Automatiza el control de costos y elimina cuellos de botella en aprobaciones. Cada orden se valida contra el presupuesto del cliente, escalando automáticamente las excepciones al gerente general.</p>
+        <ul class="feature-list">
+          <li>Validación automática de órdenes contra presupuesto disponible por cuenta</li>
+          <li>Aprobación digital con un clic para cuentas dentro de límite</li>
+          <li>Alerta y escalamiento automático para cuentas "en rojo" o sobre-presupuesto</li>
+          <li>Etiquetado contable automático para integración con QuickBooks</li>
+          <li>Dashboard de utilización presupuestaria en tiempo real</li>
+          <li class="mobile-only">Notificaciones push y aprobación instantánea desde móvil</li>
+        </ul>
+        <div class="module-meta">
+          <span class="meta-tag"><strong>Prioridad:</strong> <span class="priority-badge priority-alta">Alta</span></span>
+          <span class="meta-tag"><strong>Complejidad:</strong> Alta</span>
+          <span class="meta-tag"><strong>Duración:</strong> 3.0 semanas</span>
+          <span class="meta-tag"><strong>Dependencias:</strong> MOD-01, MOD-02</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 4 -->
+    <div class="module-card">
+      <div class="module-card-header">
+        <h4>Módulo 4 — Compras y Gestión de Proveedores (Growers)</h4>
+        <span class="module-id">MOD-04</span>
+      </div>
+      <div class="module-card-body">
+        <p>Herramientas para que el gerente de compras optimice costos: comparación sistemática de disponibilidad y precios de proveedores, recomendaciones automatizadas y generación de solicitudes por email.</p>
+        <ul class="feature-list">
+          <li>Catálogo digital de proveedores (Growers) con historial de precios</li>
+          <li>Comparación automática de disponibilidad y precio entre proveedores</li>
+          <li>Recomendación de proveedor más rentable por tipo de planta</li>
+          <li>Generación automática de solicitudes de compra por email</li>
+          <li>Registro auditable de todas las decisiones de compra</li>
+          <li class="mobile-only">IA: Extracción automática de datos de emails de proveedores</li>
+          <li class="mobile-only">IA: Sugerencia de los 3-4 mejores Growers por precio, disponibilidad y distancia</li>
+        </ul>
+        <div class="module-meta">
+          <span class="meta-tag"><strong>Prioridad:</strong> <span class="priority-badge priority-alta">Alta</span></span>
+          <span class="meta-tag"><strong>Complejidad:</strong> Alta</span>
+          <span class="meta-tag"><strong>Duración:</strong> 2.2 semanas</span>
+          <span class="meta-tag"><strong>Dependencias:</strong> MOD-02</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 5 -->
+    <div class="module-card">
+      <div class="module-card-header">
+        <h4>Módulo 5 — Control de Inventario (Sistema 7-O-6)</h4>
+        <span class="module-id">MOD-05</span>
+      </div>
+      <div class="module-card-body">
+        <p>Transforma el inventario de un concepto informal a un activo controlado y medible. Seguimiento completo de cada planta desde recepción hasta instalación, con etiquetado QR.</p>
+        <ul class="feature-list">
+          <li>Registro de plantas con etiquetas QR únicas</li>
+          <li>Seguimiento del ciclo de vida: Recepción → Almacén → Asignación → Instalación</li>
+          <li>Control de plantas "7-O-6" disponibles en inventario</li>
+          <li>Alertas de inventario bajo y optimización de compras</li>
+          <li class="mobile-only">Escáner QR nativo para entrada/salida rápida de inventario</li>
+        </ul>
+        <div class="module-meta">
+          <span class="meta-tag"><strong>Prioridad:</strong> <span class="priority-badge priority-alta">Alta</span></span>
+          <span class="meta-tag"><strong>Complejidad:</strong> Alta</span>
+          <span class="meta-tag"><strong>Duración:</strong> 2.7 semanas</span>
+          <span class="meta-tag"><strong>Dependencias:</strong> MOD-04</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 6 -->
+    <div class="module-card">
+      <div class="module-card-header">
+        <h4>Módulo 6 — Planificación de Rutas, Scheduling y Asistencia (QuickBooks)</h4>
+        <span class="module-id">MOD-06</span>
+      </div>
+      <div class="module-card-body">
+        <p>Reemplaza la planificación manual en Excel para los 16 técnicos con un sistema inteligente que integra rutas, horarios y registro de tiempo directamente con QuickBooks.</p>
+        <ul class="feature-list">
+          <li>Asignación automática de rutas diarias (Mi, Ju, Vi) optimizadas</li>
+          <li>Visualización de calendario semanal con rutas asignadas</li>
+          <li>Integración con QuickBooks para registro de tiempo por faceta de trabajo</li>
+          <li>Seguimiento de asistencia y horas billables en tiempo real</li>
+          <li class="mobile-only">Clock-In/Clock-Out nativo con validación de posición GPS</li>
+          <li class="mobile-only">Planificación de rutas guiada con mapa integrado</li>
+          <li class="mobile-only">Registro automático de tiempos: inicio, llegada a Grower, llegada a cliente, fin</li>
+        </ul>
+        <div class="module-meta">
+          <span class="meta-tag"><strong>Prioridad:</strong> <span class="priority-badge priority-alta">Alta</span></span>
+          <span class="meta-tag"><strong>Complejidad:</strong> Alta</span>
+          <span class="meta-tag"><strong>Duración:</strong> 2.0 semanas</span>
+          <span class="meta-tag"><strong>Dependencias:</strong> MOD-02, MOD-05</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 7 -->
+    <div class="module-card">
+      <div class="module-card-header">
+        <h4>Módulo 7 — Control de Calidad (QC)</h4>
+        <span class="module-id">MOD-07</span>
+      </div>
+      <div class="module-card-body">
+        <p>Digitaliza formularios y programación de QC. Los resultados generan órdenes de trabajo automáticas y rastrean el desempeño de técnicos, fomentando la mejora continua.</p>
+        <ul class="feature-list">
+          <li>Formularios digitales de QC con criterios estandarizados</li>
+          <li>Programación automática de inspecciones de calidad</li>
+          <li>Scoring de desempeño por técnico con alertas de reentrenamiento (&lt;25 puntos)</li>
+          <li>Generación automática de órdenes correctivas desde resultados QC</li>
+          <li class="mobile-only">IA: Diagnóstico visual de salud de plantas por fotografía</li>
+          <li class="mobile-only">IA: Determinación objetiva de necesidad de reemplazo</li>
+        </ul>
+        <div class="module-meta">
+          <span class="meta-tag"><strong>Prioridad:</strong> <span class="priority-badge priority-media">Media</span></span>
+          <span class="meta-tag"><strong>Complejidad:</strong> Media-Alta</span>
+          <span class="meta-tag"><strong>Duración:</strong> 2.0 semanas</span>
+          <span class="meta-tag"><strong>Dependencias:</strong> MOD-02, MOD-06</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 8 -->
+    <div class="module-card">
+      <div class="module-card-header">
+        <h4>Módulo 8 — Dashboard Gerencial y Reportes</h4>
+        <span class="module-id">MOD-08</span>
+      </div>
+      <div class="module-card-body">
+        <p>Centro nervioso de toma de decisiones. Proporciona visibilidad operacional en tiempo real con métricas clave: utilización presupuestaria, horas billables, estado de instalaciones y reportes de eficiencia.</p>
+        <ul class="feature-list">
+          <li>Dashboard ejecutivo con KPIs en tiempo real</li>
+          <li>Reportes de utilización presupuestaria por cuenta y período</li>
+          <li>Métricas de eficiencia: horas billables, cumplimiento de rutas, productividad</li>
+          <li>Estado de instalaciones y trazabilidad completa de operaciones</li>
+          <li>Exportación de reportes y visualizaciones avanzadas</li>
+          <li class="mobile-only">Acceso móvil optimizado para consulta ejecutiva en campo</li>
+        </ul>
+        <div class="module-meta">
+          <span class="meta-tag"><strong>Prioridad:</strong> <span class="priority-badge priority-alta">Alta</span></span>
+          <span class="meta-tag"><strong>Complejidad:</strong> Alta</span>
+          <span class="meta-tag"><strong>Duración:</strong> 2.7 semanas</span>
+          <span class="meta-tag"><strong>Dependencias:</strong> Todos los módulos</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 9 -->
+    <div class="module-card">
+      <div class="module-card-header">
+        <h4>Módulo 9 — Portal de Clientes</h4>
+        <span class="module-id">MOD-09</span>
+      </div>
+      <div class="module-card-body">
+        <p>Portal de alto valor para los clientes de Greenery: canal directo para enviar solicitudes, reportar problemas y dar retroalimentación, mejorando la retención y satisfacción.</p>
+        <ul class="feature-list">
+          <li>Autenticación segura para clientes con roles diferenciados</li>
+          <li>Formulario de solicitudes y reporte de incidencias</li>
+          <li>Visualización del estado de servicios activos</li>
+          <li>Canal de comunicación directa con equipo de Greenery</li>
+          <li class="mobile-only">Acceso móvil nativo para clientes</li>
+        </ul>
+        <div class="module-meta">
+          <span class="meta-tag"><strong>Prioridad:</strong> <span class="priority-badge priority-media">Media</span></span>
+          <span class="meta-tag"><strong>Complejidad:</strong> Media</span>
+          <span class="meta-tag"><strong>Duración:</strong> 1.4 semanas</span>
+          <span class="meta-tag"><strong>Dependencias:</strong> MOD-01, MOD-02</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>📱 Nota:</strong> Los ítems marcados con 📱 son funcionalidades exclusivas de la aplicación móvil. Las capacidades de IA (diagnóstico visual, extracción de datos, sugerencia de proveedores) y las funcionalidades de hardware (GPS, cámara, QR scanner) representan la mayor complejidad técnica del proyecto móvil.
+    </div>
+
+    <!-- ==================== SECTION 4: RESUMEN DE MÓDULOS ==================== -->
+    <div class="section-divider">
+      <div class="section-number">4</div>
+      <h3>Resumen de Complejidad y Dependencias <small>Visión consolidada de módulos</small></h3>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Módulo</th>
+          <th class="text-center">Prioridad</th>
+          <th class="text-center">Complejidad</th>
+          <th class="text-center">Semanas</th>
+          <th>Dependencias</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>MOD-01</td>
+          <td>Propuestas y Presupuestos (Guts)</td>
+          <td class="text-center"><span class="priority-badge priority-alta">Alta</span></td>
+          <td class="text-center">Media-Alta</td>
+          <td class="text-center">1.5</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>MOD-02</td>
+          <td>Órdenes de Trabajo</td>
+          <td class="text-center"><span class="priority-badge priority-alta">Alta</span></td>
+          <td class="text-center">Media</td>
+          <td class="text-center">1.5</td>
+          <td>MOD-01</td>
+        </tr>
+        <tr>
+          <td>MOD-03</td>
+          <td>Gestión Presupuestaria y Aprobación</td>
+          <td class="text-center"><span class="priority-badge priority-alta">Alta</span></td>
+          <td class="text-center">Alta</td>
+          <td class="text-center">3.0</td>
+          <td>MOD-01, MOD-02</td>
+        </tr>
+        <tr>
+          <td>MOD-04</td>
+          <td>Compras y Proveedores (Growers)</td>
+          <td class="text-center"><span class="priority-badge priority-alta">Alta</span></td>
+          <td class="text-center">Alta</td>
+          <td class="text-center">2.2</td>
+          <td>MOD-02</td>
+        </tr>
+        <tr>
+          <td>MOD-05</td>
+          <td>Inventario 7-O-6</td>
+          <td class="text-center"><span class="priority-badge priority-alta">Alta</span></td>
+          <td class="text-center">Alta</td>
+          <td class="text-center">2.7</td>
+          <td>MOD-04</td>
+        </tr>
+        <tr>
+          <td>MOD-06</td>
+          <td>Rutas, Scheduling y Asistencia (QB)</td>
+          <td class="text-center"><span class="priority-badge priority-alta">Alta</span></td>
+          <td class="text-center">Alta</td>
+          <td class="text-center">2.0</td>
+          <td>MOD-02, MOD-05</td>
+        </tr>
+        <tr>
+          <td>MOD-07</td>
+          <td>Control de Calidad (QC)</td>
+          <td class="text-center"><span class="priority-badge priority-media">Media</span></td>
+          <td class="text-center">Media-Alta</td>
+          <td class="text-center">2.0</td>
+          <td>MOD-02, MOD-06</td>
+        </tr>
+        <tr>
+          <td>MOD-08</td>
+          <td>Dashboard Gerencial y Reportes</td>
+          <td class="text-center"><span class="priority-badge priority-alta">Alta</span></td>
+          <td class="text-center">Alta</td>
+          <td class="text-center">2.7</td>
+          <td>Todos</td>
+        </tr>
+        <tr>
+          <td>MOD-09</td>
+          <td>Portal de Clientes</td>
+          <td class="text-center"><span class="priority-badge priority-media">Media</span></td>
+          <td class="text-center">Media</td>
+          <td class="text-center">1.4</td>
+          <td>MOD-01, MOD-02</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="summary-cards">
+      <div class="summary-card">
+        <div class="sc-label">Módulos</div>
+        <div class="sc-value">9</div>
+        <div class="sc-sub">funcionales</div>
+      </div>
+      <div class="summary-card">
+        <div class="sc-label">Funcionalidades</div>
+        <div class="sc-value">50+</div>
+        <div class="sc-sub">Web + Mobile</div>
+      </div>
+      <div class="summary-card">
+        <div class="sc-label">Prioridad Alta</div>
+        <div class="sc-value">7</div>
+        <div class="sc-sub">de 9 módulos</div>
+      </div>
+      <div class="summary-card">
+        <div class="sc-label">Con IA</div>
+        <div class="sc-value">3</div>
+        <div class="sc-sub">módulos (4, 7, 6)</div>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 5: INVESTMENT TABLE ==================== -->
+    <div class="section-divider page-break">
+      <div class="section-number">5</div>
+      <h3>Inversión del Proyecto <small>COT-2026-001 — Desglose Web + Mobile + Total combinado</small></h3>
+    </div>
+
+    <p class="description-block">
+      A continuación se presenta la descripción detallada y transparente de la inversión requerida para el desarrollo e implementación del alcance completo del proyecto. Los costos se presentan desglosados por plataforma (Web y Mobile) y el total combinado por cada fase y módulo.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 38%;">Fase / Módulo</th>
+          <th class="text-center" style="width: 8%;">Sem.</th>
+          <th class="text-right" style="width: 16%;">Web</th>
+          <th class="text-right" style="width: 16%;">Mobile</th>
+          <th class="text-right" style="width: 22%;">Total Combinado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Phase 1 -->
+        <tr class="phase-row">
+          <td colspan="5">Fase 1 — Planificación y Diseño</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&nbsp;Planificación y Diseño</td>
+          <td class="text-center">2.0</td>
+          <td class="text-right font-mono">$4,153.85</td>
+          <td class="text-right font-mono">$2,406.25</td>
+          <td class="text-right font-mono" style="font-weight:600;">$6,560.10</td>
+        </tr>
+
+        <!-- Phase 2 -->
+        <tr class="phase-row">
+          <td colspan="5">Fase 2 — Desarrollo y Configuración</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&nbsp;Mód. 1: Propuestas y Presupuestos (Guts)</td>
+          <td class="text-center">1.5</td>
+          <td class="text-right font-mono">$3,115.38</td>
+          <td class="text-right font-mono">$1,804.69</td>
+          <td class="text-right font-mono" style="font-weight:600;">$4,920.07</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&nbsp;Mód. 2: Órdenes de Trabajo</td>
+          <td class="text-center">1.5</td>
+          <td class="text-right font-mono">$3,115.38</td>
+          <td class="text-right font-mono">$1,804.69</td>
+          <td class="text-right font-mono" style="font-weight:600;">$4,920.07</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&nbsp;Mód. 3: Gestión Presupuestaria y Aprobación</td>
+          <td class="text-center">3.0</td>
+          <td class="text-right font-mono">$6,230.77</td>
+          <td class="text-right font-mono">$3,609.38</td>
+          <td class="text-right font-mono" style="font-weight:600;">$9,840.15</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&nbsp;Mód. 4: Compras y Proveedores (Growers)</td>
+          <td class="text-center">2.2</td>
+          <td class="text-right font-mono">$4,569.23</td>
+          <td class="text-right font-mono">$2,646.88</td>
+          <td class="text-right font-mono" style="font-weight:600;">$7,216.11</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&nbsp;Mód. 5: Inventario 7-O-6</td>
+          <td class="text-center">2.7</td>
+          <td class="text-right font-mono">$5,607.69</td>
+          <td class="text-right font-mono">$3,248.44</td>
+          <td class="text-right font-mono" style="font-weight:600;">$8,856.13</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&nbsp;Mód. 6: Rutas, Scheduling y Asistencia (QB)</td>
+          <td class="text-center">2.0</td>
+          <td class="text-right font-mono">$4,153.85</td>
+          <td class="text-right font-mono">$2,406.25</td>
+          <td class="text-right font-mono" style="font-weight:600;">$6,560.10</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&nbsp;Mód. 7: Control de Calidad (QC)</td>
+          <td class="text-center">2.0</td>
+          <td class="text-right font-mono">$4,153.85</td>
+          <td class="text-right font-mono">$2,406.25</td>
+          <td class="text-right font-mono" style="font-weight:600;">$6,560.10</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&nbsp;Mód. 8: Dashboard Gerencial y Reportes</td>
+          <td class="text-center">2.7</td>
+          <td class="text-right font-mono">$5,607.69</td>
+          <td class="text-right font-mono">$3,248.44</td>
+          <td class="text-right font-mono" style="font-weight:600;">$8,856.13</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&nbsp;Mód. 9: Portal de Clientes</td>
+          <td class="text-center">1.4</td>
+          <td class="text-right font-mono">$2,907.69</td>
+          <td class="text-right font-mono">$1,684.38</td>
+          <td class="text-right font-mono" style="font-weight:600;">$4,592.07</td>
+        </tr>
+
+        <!-- Phase 3 -->
+        <tr class="phase-row">
+          <td colspan="5">Fase 3 — Pruebas y Despliegue</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&nbsp;Pruebas y Despliegue en Entorno Local</td>
+          <td class="text-center">2.0</td>
+          <td class="text-right font-mono">$4,153.85</td>
+          <td class="text-right font-mono">$2,406.25</td>
+          <td class="text-right font-mono" style="font-weight:600;">$6,560.10</td>
+        </tr>
+
+        <!-- Phase 4 -->
+        <tr class="phase-row">
+          <td colspan="5">Fase 4 — Capacitación y Entrega</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&nbsp;Capacitación y Entrega</td>
+          <td class="text-center">1.0</td>
+          <td class="text-right font-mono">$2,076.92</td>
+          <td class="text-right font-mono">$1,203.13</td>
+          <td class="text-right font-mono" style="font-weight:600;">$3,280.05</td>
+        </tr>
+
+        <!-- Phase 5 -->
+        <tr class="phase-row">
+          <td colspan="5">Fase 5 — Pre-Producción y Despliegue Final</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&nbsp;Pre-Producción y Bug Fixes (Web)</td>
+          <td class="text-center">4.0</td>
+          <td class="text-right font-mono">$4,153.85</td>
+          <td class="text-right font-mono">—</td>
+          <td class="text-right font-mono" style="font-weight:600;">$4,153.85</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&nbsp;Despliegue en App Stores (iOS / Android)</td>
+          <td class="text-center">4.0</td>
+          <td class="text-right font-mono">—</td>
+          <td class="text-right font-mono">$4,812.50</td>
+          <td class="text-right font-mono" style="font-weight:600;">$4,812.50</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&nbsp;Pre-Producción y Bug Fixes (Mobile)</td>
+          <td class="text-center">4.0</td>
+          <td class="text-right font-mono">—</td>
+          <td class="text-right font-mono">$4,812.50</td>
+          <td class="text-right font-mono" style="font-weight:600;">$4,812.50</td>
+        </tr>
+
+        <!-- Totals -->
+        <tr class="subtotal-row">
+          <td colspan="2" class="text-right"><strong>SUBTOTAL</strong></td>
+          <td class="text-right font-mono">$54,000.00</td>
+          <td class="text-right font-mono">$38,500.00</td>
+          <td class="text-right font-mono" style="font-weight:700;">$92,500.00</td>
+        </tr>
+        <tr class="tax-row">
+          <td colspan="2" class="text-right"><strong>Impuesto (6.5%)</strong></td>
+          <td class="text-right font-mono">$3,510.00</td>
+          <td class="text-right font-mono">$2,502.50</td>
+          <td class="text-right font-mono" style="font-weight:700;">$6,012.50</td>
+        </tr>
+        <tr class="grand-total-row">
+          <td colspan="2" class="text-right">TOTAL INVERSIÓN</td>
+          <td class="text-right font-mono">$57,510.00</td>
+          <td class="text-right font-mono">$41,002.50</td>
+          <td class="text-right font-mono" style="font-size:16px;">$98,512.50</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="summary-cards">
+      <div class="summary-card">
+        <div class="sc-label">Inversión Web</div>
+        <div class="sc-value" style="font-size:18px;">$57,510</div>
+        <div class="sc-sub">28 semanas</div>
+      </div>
+      <div class="summary-card">
+        <div class="sc-label">Inversión Mobile</div>
+        <div class="sc-value" style="font-size:18px;">$41,002</div>
+        <div class="sc-sub">32 semanas</div>
+      </div>
+      <div class="summary-card">
+        <div class="sc-label">Duración Total</div>
+        <div class="sc-value">32</div>
+        <div class="sc-sub">semanas en paralelo</div>
+      </div>
+      <div class="summary-card highlight">
+        <div class="sc-label">Inversión Total</div>
+        <div class="sc-value" style="font-size:18px;">$98,512</div>
+        <div class="sc-sub">Web + Mobile + Tax</div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>💰 Modelo de pago progresivo:</strong> Los desembolsos se realizarán sistemáticamente al inicio de cada ciclo de desarrollo, conforme al calendario técnico. Esto garantiza transparencia operacional, recursos necesarios para cada fase, y sesiones continuas de retroalimentación con validación de avance en tiempo real.
+    </div>
+
+    <!-- ==================== SECTION 6: TIMELINE ==================== -->
+    <div class="section-divider page-break">
+      <div class="section-number">6</div>
+      <h3>Cronograma de Desarrollo <small>CRO-2026-001 — Desarrollo paralelo Web + Mobile</small></h3>
+    </div>
+
+    <p class="description-block">
+      El desarrollo Web y Mobile se ejecuta <strong>en paralelo</strong> compartiendo el mismo calendario base. Ambas plataformas avanzan simultáneamente sobre la misma arquitectura de microservicios, permitiendo entregas controladas y retroalimentación continua. Las últimas fases divergen: la web entra en pre-producción mientras el mobile continúa con despliegue en tiendas y pruebas finales.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:5%;">Fase</th>
+          <th style="width:33%;">Descripción</th>
+          <th class="text-center" style="width:8%;">Sem.</th>
+          <th class="text-center" style="width:14%;">Inicio</th>
+          <th class="text-center" style="width:14%;">Fin</th>
+          <th class="text-center" style="width:12%;">Plataforma</th>
+          <th class="text-center" style="width:14%;">Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="phase-row">
+          <td>1</td>
+          <td colspan="6">Planificación y Diseño</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>Planificación y Diseño</td>
+          <td class="text-center">2.0</td>
+          <td class="text-center">01/04/2026</td>
+          <td class="text-center">14/04/2026</td>
+          <td class="text-center">Web + Mobile</td>
+          <td class="text-center"><span class="status-badge status-pendiente">Pendiente</span></td>
+        </tr>
+
+        <tr class="phase-row">
+          <td>2</td>
+          <td colspan="6">Desarrollo y Configuración</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>Mód. 1: Propuestas y Presupuestos (Guts)</td>
+          <td class="text-center">1.5</td>
+          <td class="text-center">15/04/2026</td>
+          <td class="text-center">24/04/2026</td>
+          <td class="text-center">Web + Mobile</td>
+          <td class="text-center"><span class="status-badge status-pendiente">Pendiente</span></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>Mód. 2: Órdenes de Trabajo</td>
+          <td class="text-center">1.5</td>
+          <td class="text-center">27/04/2026</td>
+          <td class="text-center">06/05/2026</td>
+          <td class="text-center">Web + Mobile</td>
+          <td class="text-center"><span class="status-badge status-pendiente">Pendiente</span></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>Mód. 3: Gestión Presupuestaria y Aprobación</td>
+          <td class="text-center">3.0</td>
+          <td class="text-center">07/05/2026</td>
+          <td class="text-center">27/05/2026</td>
+          <td class="text-center">Web + Mobile</td>
+          <td class="text-center"><span class="status-badge status-pendiente">Pendiente</span></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>Mód. 4: Compras y Proveedores (Growers)</td>
+          <td class="text-center">2.2</td>
+          <td class="text-center">28/05/2026</td>
+          <td class="text-center">10/06/2026</td>
+          <td class="text-center">Web + Mobile</td>
+          <td class="text-center"><span class="status-badge status-pendiente">Pendiente</span></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>Mód. 5: Inventario 7-O-6</td>
+          <td class="text-center">2.7</td>
+          <td class="text-center">11/06/2026</td>
+          <td class="text-center">29/06/2026</td>
+          <td class="text-center">Web + Mobile</td>
+          <td class="text-center"><span class="status-badge status-pendiente">Pendiente</span></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>Mód. 6: Rutas, Scheduling y Asistencia (QB)</td>
+          <td class="text-center">2.0</td>
+          <td class="text-center">30/06/2026</td>
+          <td class="text-center">13/07/2026</td>
+          <td class="text-center">Web + Mobile</td>
+          <td class="text-center"><span class="status-badge status-pendiente">Pendiente</span></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>Mód. 7: Control de Calidad (QC)</td>
+          <td class="text-center">2.0</td>
+          <td class="text-center">14/07/2026</td>
+          <td class="text-center">27/07/2026</td>
+          <td class="text-center">Web + Mobile</td>
+          <td class="text-center"><span class="status-badge status-pendiente">Pendiente</span></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>Mód. 8: Dashboard Gerencial y Reportes</td>
+          <td class="text-center">2.7</td>
+          <td class="text-center">28/07/2026</td>
+          <td class="text-center">14/08/2026</td>
+          <td class="text-center">Web + Mobile</td>
+          <td class="text-center"><span class="status-badge status-pendiente">Pendiente</span></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>Mód. 9: Portal de Clientes</td>
+          <td class="text-center">1.4</td>
+          <td class="text-center">17/08/2026</td>
+          <td class="text-center">25/08/2026</td>
+          <td class="text-center">Web + Mobile</td>
+          <td class="text-center"><span class="status-badge status-pendiente">Pendiente</span></td>
+        </tr>
+
+        <tr class="phase-row">
+          <td>3</td>
+          <td colspan="6">Pruebas y Despliegue</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>Pruebas en Entorno Local y Despliegue</td>
+          <td class="text-center">2.0</td>
+          <td class="text-center">26/08/2026</td>
+          <td class="text-center">08/09/2026</td>
+          <td class="text-center">Web + Mobile</td>
+          <td class="text-center"><span class="status-badge status-pendiente">Pendiente</span></td>
+        </tr>
+
+        <tr class="phase-row">
+          <td>4</td>
+          <td colspan="6">Capacitación y Entrega</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>Capacitación del Equipo Greenery</td>
+          <td class="text-center">1.0</td>
+          <td class="text-center">09/09/2026</td>
+          <td class="text-center">15/09/2026</td>
+          <td class="text-center">Web + Mobile</td>
+          <td class="text-center"><span class="status-badge status-pendiente">Pendiente</span></td>
+        </tr>
+
+        <tr class="phase-row">
+          <td>5</td>
+          <td colspan="6">Pre-Producción y Despliegue Final</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>Pre-Producción y Bug Fixes (Web)</td>
+          <td class="text-center">4.0</td>
+          <td class="text-center">16/09/2026</td>
+          <td class="text-center">13/10/2026</td>
+          <td class="text-center">Web</td>
+          <td class="text-center"><span class="status-badge status-pendiente">Pendiente</span></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>Despliegue en App Stores (iOS / Android)</td>
+          <td class="text-center">4.0</td>
+          <td class="text-center">16/09/2026</td>
+          <td class="text-center">13/10/2026</td>
+          <td class="text-center">Mobile</td>
+          <td class="text-center"><span class="status-badge status-pendiente">Pendiente</span></td>
+        </tr>
+
+        <tr class="phase-row">
+          <td>6</td>
+          <td colspan="6">Pre-Producción Mobile</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>Pre-Producción y Bug Fixes (Mobile)</td>
+          <td class="text-center">4.0</td>
+          <td class="text-center">14/10/2026</td>
+          <td class="text-center">10/11/2026</td>
+          <td class="text-center">Mobile</td>
+          <td class="text-center"><span class="status-badge status-pendiente">Pendiente</span></td>
+        </tr>
+
+        <tr class="grand-total-row">
+          <td colspan="2" class="text-right">DURACIÓN TOTAL ESTIMADA</td>
+          <td class="text-center" style="font-size:16px;">32</td>
+          <td class="text-center">01/04/2026</td>
+          <td class="text-center">10/11/2026</td>
+          <td class="text-center">—</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Visual Timeline -->
+    <h4 style="font-size:14px; font-weight:700; color:var(--snap-green-dark); margin:32px 0 12px; border-left:4px solid var(--snap-green-bright); padding-left:12px;">Línea de Tiempo Visual</h4>
+
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:linear-gradient(90deg, var(--snap-green-dark), #1E5C22);"></div>
+        Desarrollo paralelo (Web + Mobile)
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:linear-gradient(90deg, #2D6A30, #4A9B4E);"></div>
+        Solo Web
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:linear-gradient(90deg, var(--snap-green-bright), var(--snap-lime-alt));"></div>
+        Solo Mobile
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:var(--snap-lime);"></div>
+        Hito
+      </div>
+    </div>
+
+    <!-- Total: 32 weeks. Each week ~3.125%. Let's calculate bar positions. -->
+    <!-- Week 0 = Apr 1. Percentages of 32 weeks: -->
+    <!-- Phase 1: w0-2 = 0% to 6.25% -->
+    <!-- Phase 2: w2-21 = 6.25% to 65.6% -->
+    <!-- Phase 3: w21-23 = 65.6% to 71.9% -->
+    <!-- Phase 4: w23-24 = 71.9% to 75% -->
+    <!-- Phase 5 Web: w24-28 = 75% to 87.5% -->
+    <!-- Phase 5 Mobile stores: w24-28 = 75% to 87.5% -->
+    <!-- Phase 6 Mobile pre-prod: w28-32 = 87.5% to 100% -->
+
+    <div class="timeline-bar-container">
+      <div class="timeline-phase">
+        <div class="tl-label">Planificación y Diseño</div>
+        <div class="tl-bar-track">
+          <div class="tl-bar shared" style="left:0%; width:6.25%;">2s</div>
+        </div>
+        <div class="tl-dates">Abr 1 – Abr 14</div>
+      </div>
+
+      <div class="timeline-phase">
+        <div class="tl-label">Mód. 1: Propuestas (Guts)</div>
+        <div class="tl-bar-track">
+          <div class="tl-bar shared" style="left:6.25%; width:4.7%;">1.5s</div>
+        </div>
+        <div class="tl-dates">Abr 15 – Abr 24</div>
+      </div>
+
+      <div class="timeline-phase">
+        <div class="tl-label">Mód. 2: Órdenes de Trabajo</div>
+        <div class="tl-bar-track">
+          <div class="tl-bar shared" style="left:10.9%; width:4.7%;">1.5s</div>
+        </div>
+        <div class="tl-dates">Abr 27 – May 6</div>
+      </div>
+
+      <div class="timeline-phase">
+        <div class="tl-label">Mód. 3: Presupuestos</div>
+        <div class="tl-bar-track">
+          <div class="tl-bar shared" style="left:15.6%; width:9.4%;">3s</div>
+        </div>
+        <div class="tl-dates">May 7 – May 27</div>
+      </div>
+
+      <div class="timeline-phase">
+        <div class="tl-label">Mód. 4: Compras (Growers)</div>
+        <div class="tl-bar-track">
+          <div class="tl-bar shared" style="left:25%; width:6.9%;">2.2s</div>
+        </div>
+        <div class="tl-dates">May 28 – Jun 10</div>
+      </div>
+
+      <div class="timeline-phase">
+        <div class="tl-label">Mód. 5: Inventario 7-O-6</div>
+        <div class="tl-bar-track">
+          <div class="tl-bar shared" style="left:31.9%; width:8.4%;">2.7s</div>
+        </div>
+        <div class="tl-dates">Jun 11 – Jun 29</div>
+      </div>
+
+      <div class="timeline-phase">
+        <div class="tl-label">Mód. 6: Rutas y Asistencia</div>
+        <div class="tl-bar-track">
+          <div class="tl-bar shared" style="left:40.3%; width:6.25%;">2s</div>
+        </div>
+        <div class="tl-dates">Jun 30 – Jul 13</div>
+      </div>
+
+      <div class="timeline-phase">
+        <div class="tl-label">Mód. 7: Control de Calidad</div>
+        <div class="tl-bar-track">
+          <div class="tl-bar shared" style="left:46.6%; width:6.25%;">2s</div>
+        </div>
+        <div class="tl-dates">Jul 14 – Jul 27</div>
+      </div>
+
+      <div class="timeline-phase">
+        <div class="tl-label">Mód. 8: Dashboard Gerencial</div>
+        <div class="tl-bar-track">
+          <div class="tl-bar shared" style="left:52.8%; width:8.4%;">2.7s</div>
+        </div>
+        <div class="tl-dates">Jul 28 – Ago 14</div>
+      </div>
+
+      <div class="timeline-phase">
+        <div class="tl-label">Mód. 9: Portal de Clientes</div>
+        <div class="tl-bar-track">
+          <div class="tl-bar shared" style="left:61.2%; width:4.4%;">1.4s</div>
+        </div>
+        <div class="tl-dates">Ago 17 – Ago 25</div>
+      </div>
+
+      <div class="timeline-phase">
+        <div class="tl-label">Pruebas y Despliegue</div>
+        <div class="tl-bar-track">
+          <div class="tl-bar shared" style="left:65.6%; width:6.25%;">2s</div>
+        </div>
+        <div class="tl-dates">Ago 26 – Sep 8</div>
+      </div>
+
+      <div class="timeline-phase">
+        <div class="tl-label">Capacitación y Entrega</div>
+        <div class="tl-bar-track">
+          <div class="tl-bar milestone" style="left:71.9%; width:3.1%;">1s</div>
+        </div>
+        <div class="tl-dates">Sep 9 – Sep 15</div>
+      </div>
+
+      <div class="timeline-phase">
+        <div class="tl-label">Pre-Producción Web</div>
+        <div class="tl-bar-track">
+          <div class="tl-bar web" style="left:75%; width:12.5%;">4 sem</div>
+        </div>
+        <div class="tl-dates">Sep 16 – Oct 13</div>
+      </div>
+
+      <div class="timeline-phase">
+        <div class="tl-label">Despliegue App Stores</div>
+        <div class="tl-bar-track">
+          <div class="tl-bar mobile" style="left:75%; width:12.5%;">4 sem</div>
+        </div>
+        <div class="tl-dates">Sep 16 – Oct 13</div>
+      </div>
+
+      <div class="timeline-phase">
+        <div class="tl-label">Pre-Producción Mobile</div>
+        <div class="tl-bar-track">
+          <div class="tl-bar mobile" style="left:87.5%; width:12.5%;">4 sem</div>
+        </div>
+        <div class="tl-dates">Oct 14 – Nov 10</div>
+      </div>
+    </div>
+
+    <!-- Milestones -->
+    <h4 style="font-size:14px; font-weight:700; color:var(--snap-green-dark); margin:32px 0 12px; border-left:4px solid var(--snap-green-bright); padding-left:12px;">Hitos Clave del Proyecto</h4>
+
+    <div class="milestones">
+      <div class="milestone-item">
+        <div class="milestone-icon">🎯</div>
+        <div class="milestone-text">
+          <strong>Kickoff del Proyecto</strong>
+          1 de abril de 2026 — Inicio formal de planificación
+        </div>
+      </div>
+      <div class="milestone-item">
+        <div class="milestone-icon">📐</div>
+        <div class="milestone-text">
+          <strong>Diseño Aprobado</strong>
+          14 de abril de 2026 — Inicio de desarrollo
+        </div>
+      </div>
+      <div class="milestone-item">
+        <div class="milestone-icon">⚙️</div>
+        <div class="milestone-text">
+          <strong>Módulos Core Completados</strong>
+          27 de mayo de 2026 — Módulos 1-3 operativos
+        </div>
+      </div>
+      <div class="milestone-item">
+        <div class="milestone-icon">🔗</div>
+        <div class="milestone-text">
+          <strong>Integración QuickBooks</strong>
+          13 de julio de 2026 — Módulo 6 operativo
+        </div>
+      </div>
+      <div class="milestone-item">
+        <div class="milestone-icon">✅</div>
+        <div class="milestone-text">
+          <strong>Desarrollo Completo</strong>
+          25 de agosto de 2026 — 9 módulos finalizados
+        </div>
+      </div>
+      <div class="milestone-item">
+        <div class="milestone-icon">🎓</div>
+        <div class="milestone-text">
+          <strong>Capacitación Greenery</strong>
+          15 de septiembre de 2026 — Equipo entrenado
+        </div>
+      </div>
+      <div class="milestone-item">
+        <div class="milestone-icon">🌐</div>
+        <div class="milestone-text">
+          <strong>Go-Live Web</strong>
+          13 de octubre de 2026 — Plataforma web en producción
+        </div>
+      </div>
+      <div class="milestone-item">
+        <div class="milestone-icon">📱</div>
+        <div class="milestone-text">
+          <strong>Go-Live Mobile</strong>
+          10 de noviembre de 2026 — App en App Store y Play Store
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 7: SUPPORT PLANS ==================== -->
+    <div class="section-divider page-break">
+      <div class="section-number">7</div>
+      <h3>Planes de Soporte Post-Implementación <small>Gestión evolutiva y mantenimiento</small></h3>
+    </div>
+
+    <p class="description-block">
+      Una vez completado el desarrollo y obtenidas las certificaciones de aceptación de Greenery Productions Inc., se procederá al despliegue definitivo (Go-Live) en ambiente de producción de alta disponibilidad. Para garantizar la integridad, seguridad y evolución constante del ecosistema digital, el cliente podrá seleccionar uno de nuestros Planes de Gestión Evolutiva y Mantenimiento:
+    </p>
+
+    <div class="plans-grid">
+      <!-- Essential -->
+      <div class="plan-card">
+        <div class="plan-header">
+          <h4>PLAN ESSENTIAL</h4>
+          <div class="plan-sub">Mantener Operaciones</div>
+        </div>
+        <div class="plan-price">
+          <div class="amount">$499</div>
+          <div class="period">/ mes</div>
+        </div>
+        <ul class="plan-features">
+          <li>Gestión Cloud Estándar: mantenimiento preventivo de servidores y despliegues</li>
+          <li>Observabilidad: 4 horas semanales de monitoreo proactivo</li>
+          <li>SLA de Respuesta: resolución de incidencias en 48-72 horas hábiles</li>
+          <li>Horas de Desarrollo: 3 horas mensuales acumulables para ajustes menores</li>
+          <li>Soporte vía Ticket/Email</li>
+        </ul>
+      </div>
+
+      <!-- Business Premium -->
+      <div class="plan-card recommended">
+        <div class="plan-header" style="background:linear-gradient(135deg, #154518 0%, var(--snap-green-bright) 200%);">
+          <h4>PLAN BUSINESS PREMIUM</h4>
+          <div class="plan-sub">Maximizar Rendimiento</div>
+        </div>
+        <div class="plan-price" style="background:linear-gradient(135deg, #E8F5E2, var(--snap-bg-light));">
+          <div class="amount">$999</div>
+          <div class="period">/ mes</div>
+        </div>
+        <ul class="plan-features">
+          <li>Gestión de Infraestructura de Alto Nivel con optimización de costos cloud y Performance Tuning mensual</li>
+          <li>Monitoreo 360°: 8 horas semanales con análisis de logs y tracking de comportamiento de usuario</li>
+          <li>SLA Crítico: atención prioritaria con resolución en menos de 24 horas hábiles</li>
+          <li>8 horas mensuales para nuevas features, integraciones o cambios de lógica de negocio</li>
+          <li>Consultoría Técnica Presencial: 1 día mensual en oficinas del cliente</li>
+          <li>Auditoría de Seguridad Trimestral: revisión de vulnerabilidades y parches</li>
+          <li>Canal directo vía WhatsApp</li>
+        </ul>
+      </div>
+
+      <!-- Corporate -->
+      <div class="plan-card">
+        <div class="plan-header">
+          <h4>PLAN CORPORATE</h4>
+          <div class="plan-sub">Personalizado</div>
+        </div>
+        <div class="plan-price">
+          <div class="amount" style="font-size:20px;">A negociar</div>
+          <div class="period">inversión y beneficios personalizados</div>
+        </div>
+        <ul class="plan-features">
+          <li>Esquema de Soporte y Mantenimiento completamente personalizado</li>
+          <li>Infraestructura y horas de desarrollo ajustadas a las demandas de crecimiento de la empresa</li>
+          <li>Ideal para operaciones que requieren escala y personalización avanzada</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 8: TERMS ==================== -->
+    <div class="section-divider">
+      <div class="section-number">8</div>
+      <h3>Términos y Condiciones <small>Marco de colaboración</small></h3>
+    </div>
+
+    <div class="terms-section">
+      <h4>Condiciones Generales del Proyecto</h4>
+      <ul class="terms-list">
+        <li>Esta cotización es válida por <strong>30 días calendario</strong> desde la fecha de emisión (24 de marzo de 2026).</li>
+        <li>Forma de pago: modelo progresivo basado en hitos de entrega. Los desembolsos se realizarán al inicio de cada ciclo de desarrollo conforme al calendario técnico.</li>
+        <li>El alcance se limita a los módulos y funcionalidades descritos en este documento. Cualquier funcionalidad o modificación adicional será evaluada y cotizada por separado.</li>
+        <li>Snappiffy brinda <strong>30 días de soporte post-entrega</strong> para corrección de errores sin costo adicional.</li>
+        <li>Los tiempos estimados están sujetos a la retroalimentación oportuna del cliente y entrega de insumos en los plazos acordados.</li>
+        <li><strong>Confidencialidad:</strong> Toda información compartida por el cliente será tratada con estricta confidencialidad.</li>
+        <li><strong>Propiedad Intelectual y Comercial:</strong> Una vez completado el pago final, la propiedad intelectual y comercial de la configuración y datos de la aplicación pertenecerán enteramente al cliente.</li>
+      </ul>
+    </div>
+
+    <!-- ==================== SECTION 9: OBSERVATIONS ==================== -->
+    <div class="section-divider">
+      <div class="section-number">9</div>
+      <h3>Observaciones Técnicas <small>Consideraciones y supuestos</small></h3>
+    </div>
+
+    <ul class="obs-list">
+      <li>Las fases 5 (Pre-Producción Web) y el despliegue en tiendas de aplicaciones corren <strong>en paralelo</strong>, optimizando el calendario total a 32 semanas.</li>
+      <li>Las funcionalidades de <strong>Inteligencia Artificial</strong> en la app móvil (diagnóstico visual de plantas, extracción de datos de proveedores, sugerencia inteligente de compra) representan la mayor complejidad técnica del proyecto y pueden requerir ajustes durante la fase de entrenamiento de modelos.</li>
+      <li>El desarrollo móvil utilizará un framework de desarrollo multiplataforma (Flutter o React Native) para mantener un <strong>único codebase</strong> para iOS y Android.</li>
+      <li>Ambas plataformas se conectan a la misma arquitectura de microservicios y base de datos, garantizando que la sincronización con <strong>QuickBooks</strong> sea instantánea y sin esfuerzos duplicados.</li>
+      <li>El proceso de aprobación en las tiendas de aplicaciones (App Store y Play Store) tiene tiempos que dependen de revisiones externas de Apple y Google, lo cual puede impactar las fechas de la Fase 5.</li>
+      <li>Se asume una jornada laboral estándar de <strong>8 horas/día</strong> y <strong>5 días hábiles/semana</strong>.</li>
+    </ul>
+
+    <!-- ==================== SECTION 10: SIGNATURES ==================== -->
+    <div class="section-divider page-break">
+      <div class="section-number">10</div>
+      <h3>Firmas <small>Aceptación formal</small></h3>
+    </div>
+
+    <p class="description-block" style="margin-bottom:8px;">
+      Con la firma de este documento, ambas partes manifiestan su conformidad con los términos, alcance, cronograma e inversión descritos en la presente propuesta unificada.
+    </p>
+
+    <div class="signature-grid">
+      <div class="signature-block">
+        <div class="sig-label">Representante de Snappiffy</div>
+        <div class="sig-line"></div>
+        <div class="sig-name">Manuel Ferrer</div>
+        <div class="sig-role">Snappiffy — Software Developers</div>
+        <div class="sig-date">Fecha: <span>&nbsp;</span></div>
+      </div>
+      <div class="signature-block">
+        <div class="sig-label">Representante del Cliente</div>
+        <div class="sig-line"></div>
+        <div class="sig-name">___________________________</div>
+        <div class="sig-role">Greenery Productions Inc.</div>
+        <div class="sig-date">Fecha: <span>&nbsp;</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="doc-footer">
+    <div class="footer-brand">
+      SNAPPIFFY
+      <small>Your App in a Snap · Documento Confidencial</small>
+    </div>
+    <div class="footer-contact">
+      Manuel Ferrer · <a href="mailto:manuelferrer@snappiffy.com">manuelferrer@snappiffy.com</a><br>
+      +1 (614) 557-2284 · <a href="https://www.snappiffy.com">www.snappiffy.com</a>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
